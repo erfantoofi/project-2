@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZojBlogs</title>
+    <link rel="stylesheet" href="../bootstrap-5.3.3-dist/css/bootstrap.min.css">
+<style>
+.fard{
+    text-align: center;
+    font-size: 30px;
+    text-decoration: underline;
+}
+
+</style>
+</head>
+<body style="background-image: url(nody-بک-گراند-قرمز-مشکی-1676616309.png);">
+    <h2 class="fard m-4 text-light">Fard Blogs</h2>
+    
+    <div class="container-fluid">
+        <div class="row ">
+         
+        </div>
+    </div>
+   
+    <script src="../bootstrap-5.3.3-dist/js/bootstrap.min.js"></script>
+    <script src="../bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      let row = document.querySelector(".row");
+      function loadData() {
+        let xhr = new XMLHttpRequest();
+        xhr.open("Get", "https://jsonplaceholder.typicode.com/posts", true);
+        xhr.onload = function () {
+          if (this.status===200) {
+            let result = this.response;
+            let output = JSON.parse(result).slice(0, 16);
+            output = output.filter(item => item.id % 2 === 1);
+            output.forEach((item) => {
+              let div = document.createElement("div");
+              div.classList.add("col-12","col-lg-6", "col-md-3", "m-3"  , "ms-0" , "me-0" );
+
+              div.innerHTML = `
+       <div class="card col-12 col-lg-6 col-md-3 m-auto p-2 h-100  " >
+         <img src="cat3.jpg" class="card-img-top" alt="...">
+           <div class="card-body h-100 ">
+            <h5 class="text-danger ">${item.id}</h5>
+             <h3>${item.title}</h3>
+             <p class="card-text">${item.body}</p>
+             </div>
+            </div>
+        `;
+             row.appendChild(div);
+            });
+          }
+        };
+        xhr.send();
+      }
+      loadData();
+    </script>
+</body>
+</html>
